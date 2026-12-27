@@ -1,0 +1,6 @@
+{
+  "name": "CampusCore School Management",
+  "description": "Comprehensive multi-portal School Management System with Admin, Teacher, and Student portals, PKR fee management, Gate Scan QR attendance, payroll, inventory, certification, social media studio, and AI assistant.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display, button {
+  font-family: var(--font-heading);
+}
+
+table, tbody, td, input, select, textarea, label {
+  font-family: var(--font-body);
+}
+
+.font-mono, .font-mono-num, .tabular-nums {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 1.9;
+}
+
+/* Global portal input & select focus ring consistency */
+[data-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+[data-theme] select,
+[data-theme] textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  border-radius: var(--radius-control);
+}
+
+[data-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+[data-theme] select:focus,
+[data-theme] textarea:focus {
+  outline: none;
+  border-color: var(--portal-accent);
+  box-shadow: 0 0 0 2px var(--portal-ring);
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    font-family: var(--font-body) !important;
+    background: #FFFFFF !important;
+    color: #1E2229 !important;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-heading) !important;
+  }
+  .print-page-break {
+    page-break-after: always;
+  }
+}
+
+/* ==========================================================================
+   Spotlight & Layered Fan-Out Hover Effects
+   ========================================================================== */
+
+.spotlight-card,
+.surface-card,
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before,
+.surface-card::before,
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    220px circle at var(--x, 50%) var(--y, 50%),
+    var(--spotlight-color, rgba(29, 78, 216, 0.12)),
+    rgba(15, 31, 61, 0.05) 38%,
+    transparent 68%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover::before,
+.surface-card:hover::before,
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > *,
+.surface-card > *,
+[data-spotlight] > * {
+  position: relative;
+  z-index: 2;
+}
+
+.fan-card-shell {
+  position: relative;
+  z-index: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fan-card-shell::before,
+.fan-card-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.fan-card-shell::before {
+  background: rgba(29, 78, 216, 0.09);
+  border: 1px solid rgba(29, 78, 216, 0.18);
+  transform: translateY(0) scale(0.96);
+}
+
+.fan-card-shell::after {
+  background: rgba(15, 31, 61, 0.06);
+  border: 1px solid rgba(15, 31, 61, 0.12);
+  transform: translateY(0) scale(0.92);
+}
+
+.fan-card-shell:hover {
+  z-index: 6;
+  transform: translateY(-6px);
+}
+
+.fan-card-shell:hover::before {
+  opacity: 1;
+  transform: translateY(12px) scale(0.96);
+}
+
+.fan-card-shell:hover::after {
+  opacity: 1;
+  transform: translateY(24px) scale(0.92);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-card::before,
+  .surface-card::before,
+  [data-spotlight]::before,
+  .fan-card-shell::before,
+  .fan-card-shell::after {
+    display: none !important;
+  }
+  .fan-card-shell:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before,
+  .surface-card::before,
+  [data-spotlight]::before,
+  .fan-card-shell,
+  .fan-card-shell::before,
+  .fan-card-shell::after {
+    transition: none !important;
+    transform: none !important;
+  }
+  .fan-card-shell:hover::before,
+  .fan-card-shell:hover::after {
+    display: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
